@@ -13,7 +13,7 @@ from aiogram.enums import ParseMode
 from aiogram.exceptions import TelegramBadRequest
 
 # === КОНФИГУРАЦИЯ ===
-BOT_TOKEN = "###"
+BOT_TOKEN = os.getenv("BOT_TOKEN") or os.getenv("TELEGRAM_BOT_TOKEN")
 
 # Настройки: сколько кнопок показывать на одной странице
 SHOP_ITEMS_PER_PAGE = 6
@@ -440,4 +440,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
+
         print("Стоп.")
